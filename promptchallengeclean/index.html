@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Tools</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --blue:    #185FA5;
+      --blue-lt: #e8f0f9;
+      --green:   #1a7f4b;
+      --green-lt:#d4eddf;
+      --amber:   #b45309;
+      --amber-lt:#fef3c7;
+      --red:     #b91c1c;
+      --red-lt:  #fee2e2;
+      --neutral-50:  #f8f8f7;
+      --neutral-100: #f0efed;
+      --neutral-200: #e2e0dc;
+      --neutral-400: #9c9890;
+      --neutral-600: #57534e;
+      --neutral-800: #292524;
+      --radius: 10px;
+      --success:    #3B6D11;
+      --success-bg: #EAF3DE;
+      --warn:       #854F0B;
+      --warn-bg:    #FAEEDA;
+      --danger:     #A32D2D;
+      --danger-bg:  #FCEBEB;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--neutral-50);
+      color: var(--neutral-800);
+      min-height: 100vh;
+    }
+
+    /* ── SHARED SITE BANNER ── */
+    #site-banner {
+      background: #b8cce4;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 14px 20px;
+      flex-shrink: 0;
+      position: relative;
+    }
+    .landing-banner-logo {
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 700;
+      font-size: 1.5rem;
+      color: #1a3a6b;
+      letter-spacing: .04em;
+      border: 3px solid #1a3a6b;
+      padding: 2px 10px;
+      line-height: 1.2;
+      flex-shrink: 0;
+      /* Replace with <img src="/jysk-logo.png" alt="JYSK"> when logo file is available */
+    }
+    .landing-banner-title {
+      font-weight: 700;
+      font-size: 1rem;
+      color: #1a3a6b;
+      flex: 1;
+    }
+
+    #main-nav {
+      background: #fff;
+      border-bottom: 1px solid var(--neutral-200);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      height: 56px;
+    }
+    .nav-brand { font-family: 'DM Serif Display', serif; font-size: 1.15rem; color: var(--blue); }
+    .nav-tabs { display: flex; gap: 4px; }
+    .nav-tab {
+      padding: 6px 16px;
+      border: none;
+      border-radius: 6px;
+      background: none;
+      font-family: 'DM Sans', sans-serif;
+      font-size: .875rem;
+      font-weight: 500;
+      color: var(--neutral-600);
+      cursor: pointer;
+      transition: background .15s, color .15s;
+    }
+    .nav-tab:hover { background: var(--neutral-100); }
+    .nav-tab.active { background: var(--blue-lt); color: var(--blue); }
+
+    /* ── VIEWS ── */
+    body { display: flex; flex-direction: column; min-height: 100vh; }
+    .view { display: none; padding: 32px 24px; max-width: 680px; margin: 0 auto; width: 100%; }
+    .view.active { display: block; }
+    #view-participant.active { background: #fff; flex: 1; display: block; }
+
+    /* ── CARDS ── */
+    .card {
+      background: #fff;
+      border: 1px solid var(--neutral-200);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+    .card-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.25rem;
+      margin-bottom: 4px;
+    }
+    .label {
+      font-size: .75rem;
+      font-weight: 600;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: var(--neutral-400);
+      margin-bottom: 8px;
+    }
+    .mission-text {
+      font-size: 1rem;
+      line-height: 1.6;
+      color: var(--neutral-600);
+    }
+    .mission-text strong { color: var(--neutral-800); }
+
+    /* ── FORM ── */
+    textarea {
+      width: 100%;
+      min-height: 140px;
+      padding: 12px;
+      border: 1px solid var(--neutral-200);
+      border-radius: var(--radius);
+      font-family: 'DM Sans', sans-serif;
+      font-size: .9375rem;
+      line-height: 1.55;
+      resize: vertical;
+      color: var(--neutral-800);
+      background: #fff;
+      transition: border-color .15s;
+    }
+    textarea:focus { outline: none; border-color: var(--blue); }
+
+    /* ── BUTTONS ── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: .9375rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity .15s, transform .1s;
+    }
+    .btn:active { transform: scale(.97); }
+    .btn:disabled { opacity: .55; cursor: not-allowed; }
+    .btn-primary { background: var(--blue); color: #fff; }
+    .btn-primary:hover:not(:disabled) { opacity: .88; }
+    .btn-ghost { background: var(--neutral-100); color: var(--neutral-800); }
+    .btn-ghost:hover:not(:disabled) { background: var(--neutral-200); }
+    .btn-danger { background: #fff; color: var(--red); border: 1px solid var(--red-lt); }
+    .btn-danger:hover:not(:disabled) { background: var(--red-lt); }
+
+    /* ── SCORE RING ── */
+    .score-ring-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 0 4px;
+    }
+    .ring-svg { width: 120px; height: 120px; }
+    .ring-track { fill: none; stroke: var(--neutral-100); stroke-width: 10; }
+    .ring-fill  { fill: none; stroke-width: 10; stroke-linecap: round;
+                  transform: rotate(-90deg); transform-origin: center;
+                  transition: stroke-dashoffset 1s ease, stroke 1s ease; }
+    .ring-number {
+      font-family: 'DM Serif Display', serif;
+      font-size: 2rem;
+      fill: var(--neutral-800);
+      dominant-baseline: middle;
+      text-anchor: middle;
+    }
+    .ring-denom { font-size: .85rem; fill: var(--neutral-400); dominant-baseline: middle; text-anchor: middle; }
+
+    .verdict-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 99px;
+      font-size: .8rem;
+      font-weight: 600;
+    }
+    .verdict-strong { background: var(--green-lt); color: var(--green); }
+    .verdict-needs  { background: var(--amber-lt); color: var(--amber); }
+    .verdict-gaps   { background: var(--red-lt);   color: var(--red);   }
+
+    .verdict-text { font-size: .9375rem; line-height: 1.6; color: var(--neutral-600); margin-top: 8px; }
+
+    /* ── CRITERIA ── */
+    .criteria-list { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-top: 4px; }
+    .criterion { display: flex; gap: 12px; align-items: flex-start; }
+    .crit-score {
+      flex-shrink: 0;
+      width: 28px; height: 28px;
+      border-radius: 6px;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: .875rem;
+    }
+    .crit-2 { background: var(--green-lt); color: var(--green); }
+    .crit-1 { background: var(--amber-lt); color: var(--amber); }
+    .crit-0 { background: var(--red-lt);   color: var(--red);   }
+    .crit-name { font-weight: 600; font-size: .875rem; }
+    .crit-note { font-size: .8rem; color: var(--neutral-600); line-height: 1.5; }
+
+    /* ── BANNER ── */
+    .banner {
+      background: var(--green-lt);
+      border: 1px solid #a7f3d0;
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      color: var(--green);
+      font-size: .9rem;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* ── DISPLAY SCREEN ── */
+    #view-display { max-width: 900px; }
+
+    .peek-panel {
+      background: #fff8e1;
+      border: 1px dashed #f59e0b;
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      margin-bottom: 20px;
+    }
+    .peek-label { font-size: .72rem; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: #92400e; margin-bottom: 8px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip {
+      padding: 3px 10px;
+      border-radius: 99px;
+      font-size: .8rem;
+      font-weight: 600;
+    }
+    .chip-green { background: var(--green-lt); color: var(--green); }
+    .chip-amber { background: var(--amber-lt); color: var(--amber); }
+    .chip-red   { background: var(--red-lt);   color: var(--red);   }
+    .chip-none  { background: var(--neutral-100); color: var(--neutral-400); font-style: italic; }
+
+    .display-stats {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .stat-count { font-family: 'DM Serif Display', serif; font-size: 1.5rem; }
+    .stat-label { font-size: .875rem; color: var(--neutral-600); }
+
+    /* ── BAR CHART ── */
+    .bar-chart-wrap {
+      background: #fff;
+      border: 1px solid var(--neutral-200);
+      border-radius: var(--radius);
+      padding: 20px 16px 12px;
+      margin-bottom: 24px;
+    }
+    .bar-chart-row { display: flex; align-items: stretch; }
+    .bar-yaxis { width: 28px; flex-shrink: 0; position: relative; }
+    .bar-ylab {
+      position: absolute; right: 6px;
+      font-size: .68rem; color: var(--neutral-400); font-weight: 600;
+      line-height: 1; transform: translateY(-50%); text-align: right;
+    }
+    .bar-plot { flex: 1; min-width: 0; position: relative; height: 240px; }
+    .bar-grid { position: absolute; inset: 0; pointer-events: none; }
+    .bar-gridline {
+      position: absolute; left: 0; right: 0;
+      height: 1px; background: var(--neutral-100);
+      transform: translateY(-50%);
+    }
+    .bar-baseline {
+      top: auto !important; bottom: 0; transform: none;
+      height: 2px; background: var(--neutral-400);
+    }
+    .bar-cols {
+      position: absolute; inset: 0;
+      display: flex; align-items: flex-end; gap: 3px; padding: 0 1px;
+    }
+    .bar-col {
+      flex: 1; min-width: 0; height: 100%;
+      display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+    }
+    .bar-value { font-size: .72rem; font-weight: 700; color: var(--neutral-800); line-height: 1.2; margin-bottom: 2px; }
+    .bar-fill { width: 100%; border-radius: 3px 3px 0 0; height: 0; transition: height .5s cubic-bezier(.22,.61,.36,1); }
+    .bar-fill.locked {
+      height: auto; flex: 1; background: var(--neutral-200);
+      display: flex; align-items: center; justify-content: center; font-size: .85rem;
+    }
+    .bar-fill-green { background: var(--success); }
+    .bar-fill-amber { background: var(--warn); }
+    .bar-fill-red   { background: var(--danger); }
+    .bar-xlabels { display: flex; gap: 3px; padding: 5px 1px 0 28px; margin-bottom: 4px; }
+    .bar-xlabel-item {
+      flex: 1; min-width: 0; text-align: center;
+      font-size: .65rem; color: var(--neutral-400); font-weight: 500;
+      overflow: hidden; white-space: nowrap;
+    }
+
+    .avg-card {
+      background: var(--blue-lt);
+      border: 1px solid #bfdbfe;
+      border-radius: var(--radius);
+      padding: 18px 24px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .avg-number { font-family: 'DM Serif Display', serif; font-size: 2.5rem; color: var(--blue); }
+    .avg-label  { font-size: 1rem; color: var(--blue); font-weight: 500; }
+    .avg-sub    { font-size: .8rem; color: #3b82f6; }
+
+    .spinner {
+      display: inline-block;
+      width: 18px; height: 18px;
+      border: 3px solid rgba(255,255,255,.4);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin .7s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .hidden { display: none !important; }
+    .mt-12 { margin-top: 12px; }
+    .eval-spinner { display: flex; flex-direction: column; align-items: center; gap: 10px; padding-top: 20px; }
+    .mt-16 { margin-top: 16px; }
+    .flex-gap { display: flex; gap: 10px; flex-wrap: wrap; }
+
+    /* ── DISTRIBUTION CHART ── */
+    .dist-chart { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+    .dist-row { display: flex; align-items: center; gap: 10px; }
+    .dist-label { font-size: .8rem; font-weight: 600; width: 160px; flex-shrink: 0; }
+    .dist-bar-wrap { flex: 1; background: var(--neutral-100); border-radius: 99px; height: 20px; overflow: hidden; }
+    .dist-bar { height: 100%; border-radius: 99px; transition: width .6s ease; }
+    .dist-bar-red   { background: var(--red); }
+    .dist-bar-amber { background: var(--amber); }
+    .dist-bar-green { background: var(--green); }
+    .dist-count { font-size: .8rem; color: var(--neutral-600); width: 60px; text-align: right; flex-shrink: 0; }
+
+    /* ── SPOTLIGHT ── */
+    .spotlight-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+    @media (max-width: 600px) { .spotlight-pair { grid-template-columns: 1fr; } }
+    .spotlight-card { border: 1px solid var(--neutral-200); border-radius: var(--radius); padding: 14px; }
+    .spotlight-card.best  { border-color: #6ee7b7; background: var(--green-lt); }
+    .spotlight-card.worst { border-color: #fca5a5; background: var(--red-lt); }
+    .spotlight-tag { font-size: .72rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; margin-bottom: 6px; }
+    .spotlight-tag.best  { color: var(--green); }
+    .spotlight-tag.worst { color: var(--red); }
+    .spotlight-score { font-family: 'DM Serif Display', serif; font-size: 1.5rem; margin-bottom: 6px; }
+    .spotlight-prompt { font-size: .8rem; line-height: 1.55; color: var(--neutral-600); margin-bottom: 6px; border-left: 3px solid var(--neutral-200); padding-left: 8px; }
+    .spotlight-verdict { font-size: .78rem; color: var(--neutral-600); font-style: italic; }
+
+    /* ── FRAMEWORK LIST ── */
+    .framework-item { display: flex; gap: 12px; align-items: flex-start; font-size: .9rem; line-height: 1.5; }
+    .framework-num { flex-shrink: 0; width: 24px; height: 24px; background: var(--blue-lt); color: var(--blue); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: .8rem; }
+
+    /* ── TRAINING VIEW ── */
+    #view-training { max-width: 960px; }
+    .training-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    @media (max-width: 640px) { .training-grid { grid-template-columns: 1fr; } }
+    .training-card {
+      background: #fff;
+      border: 1px solid var(--neutral-200);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .training-icon { font-size: 1.5rem; line-height: 1; }
+    .training-title { font-family: 'DM Serif Display', serif; font-size: 1.05rem; color: var(--neutral-800); }
+    .training-summary { font-size: .875rem; color: var(--neutral-600); line-height: 1.55; }
+    .training-example {
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: .8rem;
+      line-height: 1.55;
+    }
+    .training-example-label { font-weight: 700; margin-bottom: 3px; }
+    .training-bad  { background: var(--danger-bg);  color: var(--danger); }
+    .training-good { background: var(--success-bg); color: var(--success); }
+    .training-tip,
+    .training-warning { font-size: .875rem; color: var(--neutral-600); line-height: 1.55; }
+    .training-quote {
+      background: var(--success-bg);
+      border: 1px solid var(--success);
+      border-left: 4px solid var(--success);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.1rem;
+      line-height: 1.7;
+      color: var(--success);
+      margin-bottom: 24px;
+    }
+
+  </style>
+</head>
+<body>
+
+<!-- ════════════════════════════════
+     PERSISTENT SITE BANNER
+════════════════════════════════ -->
+<header id="site-banner">
+  <img src="/jysk-logo.png" alt="JYSK" class="landing-banner-logo" style="height:36px;border:none;padding:0;">
+  <div class="landing-banner-title">Test your prompting skills</div>
+</header>
+
+<!-- Presenter nav — hidden by default, unlocked via presenter mode -->
+<nav id="main-nav" class="hidden">
+  <div class="nav-tabs">
+    <button class="nav-tab" data-view="participant" onclick="switchView('participant')">Prompt Challenge</button>
+    <button class="nav-tab hidden" id="display-tab" data-view="display" onclick="switchView('display')">Display Screen</button>
+    <button class="nav-tab hidden" id="config-tab" data-view="config" onclick="switchView('config')">Configuration</button>
+    <button class="nav-tab hidden" id="training-tab" data-view="training" onclick="switchView('training')">🔒 Training</button>
+  </div>
+</nav>
+
+<!-- ════════════════════════════════
+     PARTICIPANT VIEW
+════════════════════════════════ -->
+<div id="view-participant" class="view active">
+
+  <!-- Mission -->
+  <div class="card">
+    <div class="label">Your mission</div>
+    <p class="mission-text" id="mission-text"></p>
+    <button class="btn btn-ghost mt-12" onclick="switchMission()">Switch to another mission</button>
+  </div>
+
+  <!-- Input state -->
+  <div id="state-input">
+    <div class="card">
+      <div class="label">Your prompt</div>
+      <textarea id="prompt-input" placeholder="Type your prompt here…" rows="6"></textarea>
+      <div class="mt-12">
+        <button class="btn btn-primary" id="eval-btn" onclick="evaluatePrompt()">
+          Evaluate my prompt
+        </button>
+      </div>
+      <!-- Inline loading spinner — shown while waiting for score -->
+      <div id="eval-spinner" class="hidden eval-spinner">
+        <svg width="36" height="36" viewBox="0 0 40 40">
+          <circle cx="20" cy="20" r="16" fill="none" stroke="var(--neutral-100)" stroke-width="5"/>
+          <circle cx="20" cy="20" r="16" fill="none" stroke="var(--blue)" stroke-width="5"
+            stroke-linecap="round" stroke-dasharray="25 75" transform="rotate(-90 20 20)">
+            <animateTransform attributeName="transform" type="rotate" from="-90 20 20" to="270 20 20" dur="1s" repeatCount="indefinite"/>
+          </circle>
+        </svg>
+        <div id="eval-spinner-msg" style="font-size:.875rem; font-weight:600; color:var(--neutral-600);">Evaluating your prompt…</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loading state (kept for backwards-compat with setState calls) -->
+  <div id="state-loading" class="hidden">
+  </div>
+
+  <!-- Result state -->
+  <div id="state-result" class="hidden">
+    <div class="banner" id="sent-banner">
+      <span>✓</span> Score sent anonymously to the display screen.
+    </div>
+    <div id="sent-err" class="hidden" style="background:var(--amber-lt);border:1px solid #fcd34d;border-radius:var(--radius);padding:12px 16px;color:var(--amber);font-size:.875rem;font-weight:500;">
+      Your score was evaluated but could not be sent to the display screen. Check your connection and try again.
+    </div>
+
+    <div class="card mt-16">
+      <div class="score-ring-wrap">
+        <svg class="ring-svg" viewBox="0 0 120 120">
+          <circle class="ring-track" cx="60" cy="60" r="50"/>
+          <circle class="ring-fill" id="ring-fill" cx="60" cy="60" r="50"
+            stroke-dasharray="314" stroke-dashoffset="314"/>
+          <text class="ring-number" x="60" y="56" id="ring-number">0</text>
+          <text class="ring-denom" x="60" y="73">/ 10</text>
+        </svg>
+        <span class="verdict-badge" id="verdict-badge"></span>
+      </div>
+      <p class="verdict-text" id="verdict-text"></p>
+    </div>
+
+    <div id="criteria-card" class="card hidden">
+      <div class="label">Criteria breakdown</div>
+      <ul class="criteria-list" id="criteria-list"></ul>
+    </div>
+
+    <div class="flex-gap mt-12">
+      <button class="btn btn-ghost" id="why-btn" onclick="toggleCriteria()">Tell me why →</button>
+      <button class="btn btn-ghost" onclick="reset()">Start over</button>
+    </div>
+  </div>
+
+</div>
+
+<!-- ════════════════════════════════
+     TRAINING VIEW
+════════════════════════════════ -->
+<div id="view-training" class="view">
+
+  <div style="margin-bottom:24px;">
+    <div class="card-title" style="font-size:1.4rem;margin-bottom:6px;">JYSK 5-part prompting framework</div>
+    <p style="font-size:.9rem;color:var(--neutral-600);">Reference cards for the workshop. Each element makes your prompt more effective.</p>
+  </div>
+
+  <div class="training-grid">
+
+    <!-- Card 1: Goal -->
+    <div class="training-card">
+      <div class="training-icon">🎯</div>
+      <div class="training-title">1. Goal — What do you want?</div>
+      <div class="training-summary">Be specific about the outcome. Start with a clear action verb — summarize, rewrite, extract, compare, critique — and state exactly what the AI should produce. If your instruction is vague, the output will be vague. A good goal names the task, the deliverable, and ideally the scale (e.g. '5 bullet points', 'under 100 words', 'ready to send').</div>
+      <div class="training-tip">💡 Replace vague action verbs with measurable ones. 'Make it shorter' tells the AI nothing useful. 'Reduce word count by 20% without losing the core message' tells it exactly what success looks like. The more specific your goal, the less editing you'll do afterwards.</div>
+      <div class="training-example training-bad">
+        <div class="training-example-label">❌ Too vague</div>
+        "Help with this text" / "Do something with this"
+      </div>
+      <div class="training-example training-good">
+        <div class="training-example-label">✅ Specific</div>
+        "Summarize this document into 5 bullet points and 3 key actions" / "Draft a professional email informing my team of a process change"
+      </div>
+    </div>
+
+    <!-- Card 2: Context -->
+    <div class="training-card">
+      <div class="training-icon">📋</div>
+      <div class="training-title">2. Context — What does AI need to know?</div>
+      <div class="training-summary">The AI has no idea who you are, who you work for, or what situation you are in unless you tell it. Context is what separates a generic output from one that is actually useful in your specific situation. Include your role, the recipient and what they already know, the background, and anything the AI needs to understand before it starts writing.</div>
+      <div class="training-tip">💡 Think of context as a briefing you'd give to a capable new colleague who knows nothing about your organisation or your situation. The more relevant detail you provide — sender role, recipient, relationship, business background — the more the output will feel like it was written by someone who understands your world.</div>
+      <div class="training-example training-bad">
+        <div class="training-example-label">❌ No context</div>
+        "Summarize this document." — AI doesn't know your role, who the summary is for, what they already know, or why you need it.
+      </div>
+      <div class="training-example training-good">
+        <div class="training-example-label">✅ Clear context</div>
+        Include your role, the audience and what they already know, the situation, and why the output is needed.
+      </div>
+    </div>
+
+    <!-- Card 3: Constraints -->
+    <div class="training-card">
+      <div class="training-icon">⚙️</div>
+      <div class="training-title">3. Constraints — The rules</div>
+      <div class="training-summary">Without constraints, the AI optimises for length and completeness rather than usefulness. It will write as much as it can, in whatever tone feels natural to it, covering everything it thinks might be relevant. Constraints are how you take control — they define the tone, the length, what to preserve exactly, and critically, what to leave out.</div>
+      <div class="training-tip">💡 Think in three directions: what the AI should do, what it should avoid, and what it must keep exactly as given. 'No over-apologising, no invented facts, no vague language like as soon as possible' is just as important as 'direct tone, maximum 150 words' — and so is 'preserve all dates and figures exactly as given'. Constraints that define the boundaries of the task produce outputs that are ready to use, not just ready to edit.</div>
+      <div class="training-example training-bad">
+        <div class="training-example-label">❌ Vague</div>
+        "Sound professional" / "Make it short" / "Don't be weird"
+      </div>
+      <div class="training-example training-good">
+        <div class="training-example-label">✅ Specific</div>
+        "Tone: direct and transparent, no jargon, no over-apologising" / "Maximum 150 words" / "Preserve all dates and figures exactly as given" / "No invented facts, avoid vague language like 'as soon as possible'"
+      </div>
+    </div>
+
+    <!-- Card 4: Output Format -->
+    <div class="training-card">
+      <div class="training-icon">📊</div>
+      <div class="training-title">4. Output Format — How should it look?</div>
+      <div class="training-summary">If you don't specify format, you'll get whatever structure the AI thinks is appropriate — which may be a wall of text, a random number of bullet points, or a table you didn't ask for. Specifying format means the output is ready to use the moment it arrives. It also forces you to think clearly about what you actually need before you ask.</div>
+      <div class="training-tip">💡 The best format instruction mirrors exactly what you'd hand to a colleague. 'Give me a subject line, then three short paragraphs, then a sign-off — under 200 words total' is unambiguous. If you need a table, say table. If you only want the top 3 items, say 'top 3 only'. The AI will follow precise structural instructions very reliably.</div>
+      <div class="training-example training-bad">
+        <div class="training-example-label">❌ No format</div>
+        "Summarize this document and give me the key points" — AI might give paragraphs, random bullets, or a table — you have no control.
+      </div>
+      <div class="training-example training-good">
+        <div class="training-example-label">✅ Specific format</div>
+        "Output: 2-sentence TL;DR, then 3 key actions each in one sentence, then any open questions flagged separately"
+      </div>
+    </div>
+
+    <!-- Card 5: Verification -->
+    <div class="training-card">
+      <div class="training-icon">✅</div>
+      <div class="training-title">5. Verification — What to check</div>
+      <div class="training-summary">Verification is the most commonly skipped element — and the most important one for anything that will be shared, acted on, or sent externally. AI can be confidently wrong. It can invent figures, misremember dates, or make assumptions that sound plausible but are simply false. Asking the AI to flag its own uncertainties before you review the output is the single most effective way to catch errors before they leave your inbox.</div>
+      <div class="training-warning">⚠️ Watch out for hallucinations — the AI generating invented details, made-up statistics, or confident-sounding but incorrect information. This is not a rare edge case. It happens regularly, especially when the AI is filling in gaps you left in your context. The fix is to ask explicitly: 'Do not invent facts not present in my input. If information is missing, list what is missing rather than guessing.'</div>
+      <div class="training-example training-bad">
+        <div class="training-example-label">❌ No verification</div>
+        Accepting the output as-is without asking the AI to flag assumptions or gaps.
+      </div>
+      <div class="training-example training-good">
+        <div class="training-example-label">✅ Add to every prompt</div>
+        "List any assumptions you made" / "Flag anything that needs human review" / "Are all figures and dates preserved exactly?" / "Do not invent facts not present in the input" / "What should I double-check before using this?"
+      </div>
+    </div>
+
+  </div>
+
+  <div class="training-quote">
+    "The most effective prompts are not the ones that follow a framework perfectly. They are the ones that give the AI exactly what it needs to give you exactly what you need."
+  </div>
+
+</div>
+
+<!-- ════════════════════════════════
+     CONFIGURATION VIEW
+════════════════════════════════ -->
+<div id="view-config" class="view">
+
+  <!-- Presenter peek -->
+  <div class="peek-panel">
+    <div class="peek-label">🔐 Presenter peek — scores are not shown to audience until you reveal them on the Display Screen</div>
+    <div class="chips" id="peek-chips">
+      <span class="chip chip-none">No scores yet</span>
+    </div>
+  </div>
+
+</div>
+
+<!-- ════════════════════════════════
+     DISPLAY VIEW
+════════════════════════════════ -->
+<div id="view-display" class="view">
+
+  <!-- Stats + reveal -->
+  <div class="display-stats">
+    <div>
+      <div class="stat-count" id="count-label">0 scores received</div>
+      <div class="stat-label" id="reveal-status">— not yet revealed</div>
+    </div>
+    <div class="flex-gap">
+      <button class="btn btn-primary" id="reveal-btn" onclick="revealScores()">Reveal all scores</button>
+      <button class="btn btn-danger" onclick="resetSession()">Reset session</button>
+    </div>
+  </div>
+
+  <!-- Average (hidden until reveal) -->
+  <div class="avg-card hidden" id="avg-card">
+    <div class="avg-number" id="avg-number">—</div>
+    <div>
+      <div class="avg-label">Group average</div>
+      <div class="avg-sub" id="avg-sub"></div>
+    </div>
+  </div>
+
+  <!-- Bar chart -->
+  <div class="bar-chart-wrap">
+    <div class="bar-chart-row">
+      <div class="bar-yaxis">
+        <span class="bar-ylab" style="top:0%">10</span>
+        <span class="bar-ylab" style="top:20%">8</span>
+        <span class="bar-ylab" style="top:40%">6</span>
+        <span class="bar-ylab" style="top:60%">4</span>
+        <span class="bar-ylab" style="top:80%">2</span>
+        <span class="bar-ylab" style="top:100%">0</span>
+      </div>
+      <div class="bar-plot">
+        <div class="bar-grid">
+          <div class="bar-gridline" style="top:0%"></div>
+          <div class="bar-gridline" style="top:20%"></div>
+          <div class="bar-gridline" style="top:40%"></div>
+          <div class="bar-gridline" style="top:60%"></div>
+          <div class="bar-gridline" style="top:80%"></div>
+          <div class="bar-gridline bar-baseline"></div>
+        </div>
+        <div class="bar-cols" id="bar-cols"></div>
+      </div>
+    </div>
+    <div class="bar-xlabels" id="bar-xlabels"></div>
+  </div>
+
+  <!-- Post-reveal section (hidden until reveal) -->
+  <div id="post-reveal" class="hidden">
+
+    <!-- Distribution chart -->
+    <div class="card">
+      <div class="card-title">Score distribution</div>
+      <div class="dist-chart" id="dist-chart"></div>
+    </div>
+
+    <!-- Spotlight prompts -->
+    <div class="card" id="spotlight-card">
+      <div class="card-title">Spotlight prompts</div>
+      <div id="spotlight-content"></div>
+    </div>
+
+    <!-- Ideal prompt -->
+    <div class="card">
+      <div class="card-title">What a 10/10 prompt looks like</div>
+      <p style="font-size:.875rem;color:var(--neutral-600);margin-bottom:14px;">Generated by AI using the JYSK 5-part framework.</p>
+      <button class="btn btn-ghost" id="ideal-btn" onclick="generateIdealPrompt()">Generate ideal prompt</button>
+      <div id="ideal-result" class="hidden" style="margin-top:16px;">
+        <div class="label">Ideal prompt</div>
+        <div id="ideal-text" style="font-size:.9375rem;line-height:1.7;color:var(--neutral-800);white-space:pre-wrap;background:var(--neutral-50);border:1px solid var(--neutral-200);border-radius:var(--radius);padding:16px;margin-top:8px;"></div>
+      </div>
+      <div id="ideal-err" class="hidden" style="font-size:.8rem;color:var(--red);margin-top:8px;"></div>
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+  // ── STATE ─────────────────────────────────────────────────────────────────
+  let cachedScores = [];   // [{score, prompt, submittedAt}]
+  let revealed = false;
+  let lastBarCount = -1;
+  let lastBarRevealed = null;
+  let scorePollInterval = null;
+  const MISSIONS = [
+    'Write a prompt that instructs an AI to draft an email to the EMT (Executive Management Team) announcing a delay in a project.',
+    'Write a prompt that instructs an AI to do market research.',
+    'Write a prompt that instructs an AI to extract the key information from a document.',
+    'Write a prompt that instructs an AI to review the accuracy of a document.',
+    'Write a prompt that instructs an AI to document the status and progress of a project.',
+  ];
+  let missionIndex = 0;
+  let currentMission = MISSIONS[missionIndex];
+
+  // ── PRESENTER MODE ────────────────────────────────────────────────────────
+  // Access the display screen by adding ?presenter=jysk to the URL.
+  // Change "jysk" below to any secret word you prefer.
+  const PRESENTER_KEY = 'jysk';
+  const presenterMode = new URLSearchParams(window.location.search).get('presenter') === PRESENTER_KEY;
+
+  // ── SCORE API ─────────────────────────────────────────────────────────────
+  async function fetchScores() {
+    try {
+      const res = await fetch('/.netlify/functions/get-scores');
+      if (res.ok) cachedScores = await res.json();
+    } catch {}
+    renderDisplay();
+  }
+
+  async function submitScore(score, prompt) {
+    try {
+      const res = await fetch('/.netlify/functions/submit-score', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ score, prompt }),
+      });
+      if (res.ok) {
+        cachedScores = await res.json();
+        return true;
+      }
+      const err = await res.json().catch(() => ({}));
+      console.error('submit-score error:', res.status, err);
+      return false;
+    } catch (e) {
+      console.error('submit-score network error:', e);
+      return false;
+    }
+  }
+
+  async function clearScoresAPI() {
+    try {
+      await fetch('/.netlify/functions/reset-session', { method: 'POST' });
+      cachedScores = [];
+    } catch {}
+  }
+
+  // ── MISSION ───────────────────────────────────────────────────────────────
+  function showMission() {
+    document.getElementById('mission-text').textContent = currentMission;
+  }
+
+  function switchMission() {
+    missionIndex = (missionIndex + 1) % MISSIONS.length;
+    currentMission = MISSIONS[missionIndex];
+    showMission();
+    reset();
+  }
+
+  // ── NAV ──────────────────────────────────────────────────────────────────
+  function navigateTo(name) {
+    if ((name === 'display' || name === 'config' || name === 'training') && !presenterMode) return;
+    document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+    document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+    document.getElementById('view-' + name).classList.add('active');
+    // Presenter nav: visible in presenter mode on all pages
+    const nav = document.getElementById('main-nav');
+    nav.classList.toggle('hidden', !presenterMode);
+    const tab = document.querySelector(`.nav-tab[data-view="${name}"]`);
+    if (tab) tab.classList.add('active');
+    if (name === 'display') {
+      fetchScores();
+      if (!scorePollInterval) scorePollInterval = setInterval(fetchScores, 3000);
+    } else {
+      clearInterval(scorePollInterval);
+      scorePollInterval = null;
+    }
+  }
+
+  function switchView(name) {
+    navigateTo(name);
+    if (event && event.currentTarget) event.currentTarget.classList.add('active');
+  }
+
+  // ── PARTICIPANT: EVALUATE ─────────────────────────────────────────────────
+  const SPINNER_MESSAGES = [
+    'Evaluating your prompt…',
+    'Analysing clarity and context…',
+    'Consulting the AI judges…',
+    'Checking structure and format…',
+    'Almost there…',
+  ];
+  let spinnerInterval = null;
+
+  function startEvalSpinner() {
+    const btn     = document.getElementById('eval-btn');
+    const spinner = document.getElementById('eval-spinner');
+    const msgEl   = document.getElementById('eval-spinner-msg');
+    btn.disabled    = true;
+    btn.textContent = 'Evaluating…';
+    spinner.classList.remove('hidden');
+    msgEl.textContent = SPINNER_MESSAGES[0];
+    let idx = 1;
+    spinnerInterval = setInterval(() => {
+      msgEl.textContent = SPINNER_MESSAGES[idx % SPINNER_MESSAGES.length];
+      idx++;
+    }, 2000);
+  }
+
+  function stopEvalSpinner() {
+    clearInterval(spinnerInterval);
+    spinnerInterval = null;
+    const btn     = document.getElementById('eval-btn');
+    const spinner = document.getElementById('eval-spinner');
+    btn.disabled    = false;
+    btn.textContent = 'Evaluate my prompt';
+    spinner.classList.add('hidden');
+  }
+
+  async function evaluatePrompt() {
+    const prompt = document.getElementById('prompt-input').value.trim();
+    if (!prompt) { alert('Please enter your prompt first.'); return; }
+
+    startEvalSpinner();
+
+    let result;
+    try {
+      const res = await fetch('/.netlify/functions/evaluate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ prompt, mission: currentMission }),
+      });
+      result = await res.json();
+      if (res.status === 429) {
+        stopEvalSpinner();
+        alert('The server is busy, please wait a few seconds and try again.');
+        return;
+      }
+      if (!res.ok) throw new Error(result.error || 'Unknown error');
+    } catch (err) {
+      stopEvalSpinner();
+      alert('Error: ' + err.message);
+      return;
+    }
+
+    // Compute corrected score from criteria before storing
+    if (result.criteria && Array.isArray(result.criteria) && result.criteria.length > 0) {
+      result.score = result.criteria.reduce((sum, c) => sum + (Number(c.score) || 0), 0);
+    } else {
+      result.score = 0;
+    }
+    const sent = await submitScore(result.score, prompt);
+    showResult(result);
+    stopEvalSpinner();
+    setState('result');
+    document.getElementById('sent-banner').classList.toggle('hidden', !sent);
+    document.getElementById('sent-err').classList.toggle('hidden', sent);
+  }
+
+  function setState(s) {
+    ['input','loading','result'].forEach(n =>
+      document.getElementById('state-' + n).classList.toggle('hidden', n !== s)
+    );
+  }
+
+  function showResult(result) {
+    if (result.criteria && Array.isArray(result.criteria) && result.criteria.length > 0) {
+      result.score = result.criteria.reduce((sum, c) => sum + (Number(c.score) || 0), 0);
+    } else {
+      result.score = 0;
+    }
+    const score = Math.max(0, Math.min(10, result.score));
+    const circumference = 314;
+    const offset = circumference - (score / 10) * circumference;
+    const fill = document.getElementById('ring-fill');
+    const colour = score >= 8 ? '#1a7f4b' : score >= 5 ? '#b45309' : '#b91c1c';
+
+    fill.style.stroke = colour;
+    requestAnimationFrame(() => { fill.style.strokeDashoffset = offset; });
+    document.getElementById('ring-number').textContent = score;
+
+    const badge = document.getElementById('verdict-badge');
+    if (score >= 8) { badge.textContent = 'Strong prompt'; badge.className = 'verdict-badge verdict-strong'; }
+    else if (score >= 5) { badge.textContent = 'Needs work'; badge.className = 'verdict-badge verdict-needs'; }
+    else { badge.textContent = 'Significant gaps'; badge.className = 'verdict-badge verdict-gaps'; }
+
+    document.getElementById('verdict-text').textContent = result.verdict ?? '';
+
+    const list = document.getElementById('criteria-list');
+    list.innerHTML = '';
+    (result.criteria ?? []).forEach(c => {
+      const li = document.createElement('li');
+      li.className = 'criterion';
+      li.innerHTML = `
+        <div class="crit-score crit-${c.score}">${c.score}</div>
+        <div>
+          <div class="crit-name">${escHtml(c.name)}</div>
+          <div class="crit-note">${escHtml(c.note)}</div>
+        </div>`;
+      list.appendChild(li);
+    });
+
+    document.getElementById('criteria-card').classList.add('hidden');
+    document.getElementById('why-btn').textContent = 'Tell me why →';
+  }
+
+  function toggleCriteria() {
+    const card = document.getElementById('criteria-card');
+    const btn  = document.getElementById('why-btn');
+    const open = card.classList.toggle('hidden');
+    btn.textContent = open ? 'Tell me why →' : 'Hide breakdown ↑';
+  }
+
+  function reset() {
+    document.getElementById('prompt-input').value = '';
+    setState('input');
+  }
+
+  // ── DISPLAY SCREEN ────────────────────────────────────────────────────────
+  function renderDisplay() {
+    const scores = cachedScores;
+    const n = scores.length;
+
+    // peek chips
+    const peekWrap = document.getElementById('peek-chips');
+    peekWrap.innerHTML = n === 0
+      ? '<span class="chip chip-none">No scores yet</span>'
+      : scores.map((s, i) => {
+          const cls = s.score >= 8 ? 'chip-green' : s.score >= 5 ? 'chip-amber' : 'chip-red';
+          return `<span class="chip ${cls}">P${i+1} · ${s.score}</span>`;
+        }).join('');
+
+    document.getElementById('count-label').textContent =
+      n === 0 ? 'No scores yet' : `${n} score${n !== 1 ? 's' : ''} received`;
+    document.getElementById('reveal-status').textContent =
+      revealed ? '— revealed' : '— not yet revealed';
+
+    // bar chart — only rebuild when count or reveal state changes
+    if (n !== lastBarCount || revealed !== lastBarRevealed) {
+      lastBarCount = n;
+      lastBarRevealed = revealed;
+      const barCols = document.getElementById('bar-cols');
+      const barXlabels = document.getElementById('bar-xlabels');
+      barCols.innerHTML = '';
+      barXlabels.innerHTML = '';
+      scores.forEach((s, i) => {
+        if (typeof s.score !== 'number' || isNaN(s.score)) return;
+        const col = document.createElement('div');
+        col.className = 'bar-col';
+        if (revealed) {
+          const fillCls = s.score >= 8 ? 'bar-fill-green' : s.score >= 5 ? 'bar-fill-amber' : 'bar-fill-red';
+          col.innerHTML = `<div class="bar-value">${s.score}</div><div class="bar-fill ${fillCls}" id="barf-${i}"></div>`;
+        } else {
+          col.innerHTML = `<div class="bar-fill locked">🔒</div>`;
+        }
+        barCols.appendChild(col);
+        const lbl = document.createElement('div');
+        lbl.className = 'bar-xlabel-item';
+        lbl.textContent = `P${i+1}`;
+        barXlabels.appendChild(lbl);
+      });
+      if (revealed) {
+        requestAnimationFrame(() => {
+          scores.forEach((s, i) => {
+            if (typeof s.score !== 'number' || isNaN(s.score)) return;
+            const fill = document.getElementById(`barf-${i}`);
+            if (fill) {
+              fill.style.transitionDelay = `${i * 60}ms`;
+              fill.style.height = `${(s.score / 10) * 100}%`;
+            }
+          });
+        });
+      }
+    }
+
+    // avg
+    const avgCard = document.getElementById('avg-card');
+    if (revealed && n > 0) {
+      const validScores = scores.filter(s => typeof s.score === 'number' && !isNaN(s.score));
+      const avg = validScores.length > 0
+        ? (validScores.reduce((a, s) => a + s.score, 0) / validScores.length).toFixed(1)
+        : '0.0';
+      document.getElementById('avg-number').textContent = avg;
+      document.getElementById('avg-sub').textContent = `${n} participant${n !== 1 ? 's' : ''}`;
+      avgCard.classList.remove('hidden');
+    } else {
+      avgCard.classList.add('hidden');
+    }
+
+    document.getElementById('reveal-btn').disabled = n === 0 || revealed;
+    if (revealed) renderPostReveal();
+    else document.getElementById('post-reveal').classList.add('hidden');
+  }
+
+  function revealScores() {
+    if (cachedScores.length === 0) return;
+    revealed = true;
+    renderDisplay();
+    renderPostReveal();
+  }
+
+  // ── POST-REVEAL ───────────────────────────────────────────────────────────
+  function renderPostReveal() {
+    const scores = cachedScores;
+    document.getElementById('post-reveal').classList.remove('hidden');
+
+    // Distribution
+    const bands = [
+      { label: 'Needs training (0–4)', cls: 'dist-bar-red',   min: 0, max: 4 },
+      { label: 'Getting there (5–7)', cls: 'dist-bar-amber',  min: 5, max: 7 },
+      { label: 'Prompt pro (8–10)',   cls: 'dist-bar-green',  min: 8, max: 10 },
+    ];
+    const n = scores.length;
+    document.getElementById('dist-chart').innerHTML = bands.map(b => {
+      const count = scores.filter(s => s.score >= b.min && s.score <= b.max).length;
+      const pct = n > 0 ? Math.round(count / n * 100) : 0;
+      return `<div class="dist-row">
+        <div class="dist-label">${b.label}</div>
+        <div class="dist-bar-wrap"><div class="dist-bar ${b.cls}" style="width:${pct}%"></div></div>
+        <div class="dist-count">${count} · ${pct}%</div>
+      </div>`;
+    }).join('');
+
+    // Spotlight
+    const withPrompt = scores.filter(s => s.prompt);
+    if (withPrompt.length > 0) {
+      const best  = withPrompt.reduce((a, b) => b.score > a.score ? b : a);
+      const worst = withPrompt.reduce((a, b) => b.score < a.score ? b : a);
+      document.getElementById('spotlight-content').innerHTML = `
+        <div class="spotlight-pair">
+          ${spotlightCard(worst, 'worst', 'Lowest scoring')}
+          ${spotlightCard(best,  'best',  'Highest scoring')}
+        </div>`;
+    } else {
+      document.getElementById('spotlight-card').classList.add('hidden');
+    }
+  }
+
+  function spotlightCard(entry, cls, tag) {
+    return `<div class="spotlight-card ${cls}">
+      <div class="spotlight-tag ${cls}">${tag}</div>
+      <div class="spotlight-score">${entry.score} / 10</div>
+      <div class="spotlight-prompt">${escHtml(entry.prompt)}</div>
+    </div>`;
+  }
+
+  let idealPromptText = '';
+
+  async function generateIdealPrompt() {
+    const btn = document.getElementById('ideal-btn');
+    const err = document.getElementById('ideal-err');
+    const result = document.getElementById('ideal-result');
+    err.classList.add('hidden');
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner" style="border-color:rgba(0,0,0,.2);border-top-color:var(--neutral-800);"></span> Generating…';
+
+    try {
+      const res = await fetch('/.netlify/functions/ideal-prompt', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ mission: currentMission }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Unknown error');
+      idealPromptText = data.prompt;
+      document.getElementById('ideal-text').textContent = idealPromptText;
+      result.classList.remove('hidden');
+    } catch (e) {
+      err.textContent = 'Could not generate ideal prompt: ' + e.message;
+      err.classList.remove('hidden');
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Regenerate ideal prompt';
+    }
+  }
+
+  async function resetSession() {
+    if (!confirm('Reset all scores? This cannot be undone.')) return;
+    revealed = false;
+    lastBarCount = -1;
+    lastBarRevealed = null;
+    await clearScoresAPI();
+    renderDisplay();
+  }
+
+  // ── UTILS ─────────────────────────────────────────────────────────────────
+  function escHtml(str) {
+    return String(str ?? '')
+      .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+      .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+  }
+
+  // ── INIT ──────────────────────────────────────────────────────────────────
+  if (presenterMode) {
+    document.getElementById('display-tab').classList.remove('hidden');
+    document.getElementById('config-tab').classList.remove('hidden');
+    document.getElementById('training-tab').classList.remove('hidden');
+  }
+  navigateTo('participant');
+  showMission();
+</script>
+</body>
+</html>
